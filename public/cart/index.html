@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    nav a { margin-right: 12px; }
+    main { padding: 24px; max-width: 800px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+    th { background: #eef3f9; }
+    input[type=number] { width: 60px; padding: 4px; }
+    .total { font-size: 1.2em; font-weight: bold; margin-top: 16px; }
+    #message { font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+  <script src="../app.js" defer></script>
+  <script src="cart.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../catalog/index.html">Catalog</a>
+      <a href="index.html">My Cart</a>
+      <a href="../orders/index.html">My Orders</a>
+    </nav>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <p id="message" role="status"></p>
+
+    <!-- Shown when nobody is logged in -->
+    <section id="login-section" class="hidden">
+      <h2>Please log in to see your cart</h2>
+      <form id="login-form">
+        <input id="login-username" placeholder="Username" required>
+        <input id="login-password" type="password" placeholder="Password" required>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <!-- Shown when logged in -->
+    <section id="cart-section" class="hidden">
+      <h2>My Cart</h2>
+      <table>
+        <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody id="cart-rows"></tbody>
+      </table>
+      <p class="total">Total: $<span id="cart-total">0.00</span></p>
+      <a href="../orders/index.html">Go to checkout →</a>
+    </section>
+  </main>
+</body>
+</html>
