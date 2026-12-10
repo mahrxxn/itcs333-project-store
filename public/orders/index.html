@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Campus Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../app.js" defer></script>
+    <script src="orders.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Campus Marketplace</h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="index.html">My Orders</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div id="error-banner" role="alert"></div>
+
+        <section>
+            <h2>Checkout</h2>
+            <div id="cart-summary"></div>
+            <p>Total: $<span id="cart-total">0.00</span></p>
+            <button id="checkout-btn">Place Order</button>
+            <p id="message" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Order History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="order-list"></tbody>
+            </table>
+        </section>
+
+        <section id="order-details" hidden>
+            <h2>Order Details</h2>
+            <div id="details-content"></div>
+        </section>
+
+    </main>
+
+</body>
+</html>
