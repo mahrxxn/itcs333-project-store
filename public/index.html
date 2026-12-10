@@ -8,6 +8,7 @@
     body { font-family: Arial, sans-serif; margin: 0; }
     header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
     main { padding: 24px; }
+    nav a { margin-right: 12px; }
     .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
       padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
     .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -17,7 +18,14 @@
 <body>
   <header>
     <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
+    <nav id="nav">
+      <a href="index.html">Home</a>
+      <a href="auth/index.html">Login</a>
+      <a href="catalog/index.html">Catalog</a>
+      <a href="cart/index.html">My Cart</a>
+      <a href="orders/index.html">My Orders</a>
+      <a href="admin/index.html">Admin</a>
+    </nav>
   </header>
   <main>
     <div id="error-banner" class="error-banner" role="alert"></div>
