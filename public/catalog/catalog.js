@@ -36,6 +36,7 @@ async function loadCatalog() {
       <p class="price">$${Number(p.price).toFixed(2)}</p>
       <p>${p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'}</p>
       <button data-id="${p.id}">Details</button>
+      <button data-add="${p.id}" ${p.stock > 0 ? '' : 'disabled'}>Add to cart</button>
     </div>`).join('');
 }
 
@@ -55,6 +56,24 @@ async function showDetail(id) {
     <p>Category ID: ${p.category_id}</p>`;
 }
 
+// Add one of this product to the logged-in user's cart (m3_cart API).
+async function addToCart(id) {
+  const res = await apiFetch('/api/cart', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ product_id: Number(id), qty: 1 }),
+  });
+  if (!res) return; // cart module down: apiFetch already showed the banner
+  const box = document.getElementById('detail');
+  if (res.status === 201) {
+    box.innerHTML = '<p>Added to your cart. <a href="../cart/index.html">View cart</a></p>';
+  } else if (res.status === 401) {
+    box.innerHTML = '<p>Please <a href="../auth/index.html">log in</a> to add items to your cart.</p>';
+  } else {
+    box.innerHTML = '<p>Could not add this item. Please try again.</p>';
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   loadCategories();
   loadCatalog();
@@ -62,5 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('search').addEventListener('input', loadCatalog);
   document.getElementById('catalog-list').addEventListener('click', (e) => {
     if (e.target.matches('button[data-id]')) showDetail(e.target.dataset.id);
+    if (e.target.matches('button[data-add]')) addToCart(e.target.dataset.add);
   });
 });
